@@ -1,15 +1,44 @@
 # Project Rainbow
 
-Project Rainbow is a personal engineering project that uses an AI coding agent as the primary implementer of an e-commerce platform. The product handles supplier catalog ingestion, quantity-based pricing, custom artwork, quotes, and customer approval of production proofs. Those workflows give the engineering approach real data and business constraints to work against.
+Project Rainbow is my personal engineering project for building an e-commerce platform with an AI coding agent as the primary implementer. The product handles supplier catalog ingestion, quantity-based pricing, custom artwork, quotes, and customer approval of production proofs.
 
-I'm Christophe Cazarré, the project's architect and reviewer. I define requirements and architecture, decide which rules belong in automated checks, and review the agent's implementation and evidence. This repository contains selected documentation from that work. The application source is private.
+I'm Christophe Cazarré, the project's architect and reviewer. I define the requirements and architecture, decide which rules need automated checks, and review the implementation and evidence. This showcase documents the workflow and the decisions behind it. The application source is private.
 
-## Start here
+## Repository activity
 
-| Read | What it covers |
+**434 pull requests opened and 418 merged** in the application repository from **26 November to 2 December 2026**, according to GitHub Repository Insights. This is a one-week throughput snapshot. It counts pull requests of all types and sizes.
+
+## Explore the engineering
+
+| Start with | What it shows |
 | --- | --- |
-| [Worked example · A rule that silently stopped loading](docs/worked-example.md) | How a stale path made an agent miss guidance during a real edit, and how the failure changed the design. |
-| [Engineering workflow](docs/architecture.md) | How specs, session context, tests, and CI fit together. |
-| [ADR-0016 · Enforcing architecture decisions](docs/adrs/ADR-0016.md) | Choosing which rules can be checked mechanically and where to run the checks. |
-| [ADR-0028 · Keeping agent guidance available](docs/adrs/ADR-0028.md) | Dividing guidance between session instructions, path-scoped rules, and hooks. |
-| [ADR-0037 · Detecting drift between docs and code](docs/adrs/ADR-0037.md) | Using a graph of explicit references to surface discrepancies for review. |
+| [Agentic onboarding](docs/onboarding/00-start-here.md) | Eight short chapters covering the harness, context, testing, skills, bounded execution, CI, and the knowledge graph. |
+| [Engineering workflow](docs/architecture.md) | How requirements, architecture decisions, implementation, and review fit together. |
+| [Home lab and CI](docs/home-lab.md) | Dedicated Linux machines, k3s, ephemeral GitHub Actions runners, and hosted fallback. |
+
+## Worked examples
+
+| Example | Engineering decision |
+| --- | --- |
+| [A rule that silently stopped loading](docs/worked-example.md) | Detect stale path matchers and deliver guidance through independent channels. |
+| [Parallel sessions and shared memory](docs/examples/session-memory.md) | Give each session an append-only journal and consolidate shared state through a single writer. |
+| [A loop that pauses at human decisions](docs/examples/bounded-agent-loop.md) | Bound continuation across fresh sessions and pause at explicit approval points. |
+| [Testing agent-written pricing logic](docs/examples/testing-agent-written-code.md) | Use a surviving mutant to test whether a proposed property can detect a boundary defect. |
+
+The first two examples are adapted from documented project cases. The last two use illustrative scenarios to explain established project mechanisms.
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Application | Python, FastAPI, SQLAlchemy, PostgreSQL, Nuxt, Vue, TypeScript |
+| Cloud deployment | AWS ECS Fargate, Amazon RDS and S3, Docker, OpenTofu |
+| Agent workflow | Claude Code, Git worktrees, Graphify, versioned specs and architecture decisions |
+| Verification | GitHub Actions, pytest, Hypothesis, Vitest, Semgrep, Conftest/Rego |
+| Home-lab CI | Linux mini PCs, k3s, Actions Runner Controller, Sysbox |
+
+## Selected architecture decisions
+
+- [ADR-0016 · Enforcing architecture decisions](docs/adrs/ADR-0016.md)
+- [ADR-0028 · Keeping agent guidance available](docs/adrs/ADR-0028.md)
+- [ADR-0037 · Detecting drift between docs and code](docs/adrs/ADR-0037.md)
