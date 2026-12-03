@@ -32,12 +32,15 @@ Up to around **20 agents** can work concurrently, day or night. Many pick up que
 
 | Example | Engineering decision |
 | --- | --- |
+| [An agent-led change from plan to merge](docs/examples/agent-led-recorder.md) | Follow a real test recorder PR through planning, independent review, operator decisions, and verification. |
+| [Selecting tests from observed dependencies](docs/examples/test-impact-selection.md) | Narrow test runs when the evidence supports it and fall back to the full suite when it does not. |
+| [From supplier dimensions to catalogue data](docs/examples/supplier-catalogue-provenance.md) | Normalize two technique-specific marking zones while preserving their source evidence. |
 | [A rule that silently stopped loading](docs/worked-example.md) | Detect stale path matchers and deliver guidance through independent channels. |
 | [Parallel sessions and shared memory](docs/examples/session-memory.md) | Give each session an append-only journal and consolidate shared state through a single writer. |
 | [A loop that pauses at human decisions](docs/examples/bounded-agent-loop.md) | Bound continuation across fresh sessions and pause at explicit approval points. |
 | [Testing agent-written pricing logic](docs/examples/testing-agent-written-code.md) | Use a surviving mutant to test whether a proposed property can detect a boundary defect. |
 
-The first two examples are adapted from documented project cases. The last two use illustrative scenarios to explain established project mechanisms.
+The agent-loop and pricing-test walkthroughs use illustrative scenarios. The other examples draw on project records, including merged PRs and an anonymized supplier acceptance case.
 
 ## Technology stack
 
@@ -50,6 +53,8 @@ The first two examples are adapted from documented project cases. The last two u
 | Home-lab CI | Linux mini PCs, k3s, Actions Runner Controller, Sysbox |
 
 ## Selected architecture decisions
+
+[Full ADR reference](docs/adrs-full/README.md) includes five records on concurrent memory, bounded execution, review, test selection, and catalogue ingestion.
 
 - [ADR-0016 · Enforcing architecture decisions](docs/adrs/ADR-0016.md)
 - [ADR-0028 · Keeping agent guidance available](docs/adrs/ADR-0028.md)
