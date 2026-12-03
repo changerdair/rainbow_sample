@@ -11,3 +11,5 @@ This walkthrough uses an illustrative catalog task to explain the loop described
 The stop hook evaluates the next planned action. The scope comes from the approved plan, and a persisted iteration counter bounds repeated continuation across context resets. A new session can recover state without gaining authority to pass the checkpoint.
 
 [Agentic loop](../onboarding/05-the-agentic-loop.md)
+
+[Full ADR-0034 · Self-advancing agent loop](../adrs-full/ADR-0034-self-advancing-agentic-loop.md) · [Full ADR-0041 · Continuous quality pipeline](../adrs-full/ADR-0041-continuous-quality-pipeline.md)
