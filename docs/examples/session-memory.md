@@ -9,3 +9,5 @@ Rainbow moved session updates to append-only journals with unique paths. A resum
 The operating trade-off is that someone still needs to consolidate journals. In exchange, the usual parallel write path has no shared file to merge, and a canonical update is visible as a deliberate action.
 
 [Context layer](../onboarding/02-context-layer.md)
+
+[Full ADR-0030 · Concurrent session memory](../adrs-full/ADR-0030-concurrency-robust-memory-persistence.md)
